@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import { useEffect, useRef, type PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Magnetic } from "./magnetic";
@@ -12,180 +13,121 @@ interface HeroMonitorProps {
   location: string;
 }
 
-const ROLES = ["AI systems", "full-stack products", "useful intelligence", "production software"];
+const STATS = [
+  { value: "+96%", label: "RL agent improvement" },
+  { value: "80%", label: "Local classification accuracy" },
+  { value: "57", label: "Automated tests shipped" },
+];
 
 export function HeroMonitor({ tagline, location }: HeroMonitorProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const fieldRef = useRef<HTMLDivElement>(null);
-  const [role, setRole] = useState(0);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = reduceMotion
-      ? undefined
-      : setInterval(() => setRole((value) => (value + 1) % ROLES.length), 2200);
+    if (reduceMotion) return;
+
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-reveal]", {
         yPercent: 110,
+        opacity: 0,
         duration: 1,
-        stagger: 0.08,
+        stagger: 0.07,
         ease: "power4.out",
-        delay: 0.15,
       });
-      gsap.to("[data-hero-content]", {
-        yPercent: -10,
-        opacity: 0.35,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-      gsap.to(".signal-heading > span:nth-child(1)", {
-        xPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      });
-      gsap.to(".signal-heading > span:nth-child(2)", {
-        xPercent: 14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      });
-      gsap.to(".signal-heading > span:nth-child(3)", {
-        xPercent: -8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.5,
-        },
-      });
-      gsap.to(".signal-proof-one", {
-        yPercent: -90,
-        rotate: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.7,
-        },
-      });
-      gsap.to(".signal-proof-two", {
-        yPercent: 65,
-        rotate: -7,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.7,
-        },
-      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        })
+        .to("[data-hero-word]", { xPercent: -18, scale: 1.08, ease: "none" }, 0)
+        .to("[data-hero-portrait]", { yPercent: -10, xPercent: 8, scale: 1.08, ease: "none" }, 0)
+        .to("[data-hero-copy]", { xPercent: -18, opacity: 0, ease: "none" }, 0.12)
+        .to("[data-hero-stats]", { xPercent: 22, opacity: 0, ease: "none" }, 0.12)
+        .to("[data-hero-meta]", { opacity: 0, ease: "none" }, 0.2);
     }, sectionRef);
-    return () => {
-      if (timer) clearInterval(timer);
-      ctx.revert();
-    };
+
+    return () => ctx.revert();
   }, []);
 
   const moveField = (event: PointerEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    if (fieldRef.current) {
-      fieldRef.current.style.setProperty("--x", `${x}px`);
-      fieldRef.current.style.setProperty("--y", `${y}px`);
-    }
+    fieldRef.current?.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    fieldRef.current?.style.setProperty("--y", `${event.clientY - rect.top}px`);
   };
 
   return (
-    <section ref={sectionRef} id="index" className="signal-hero" onPointerMove={moveField}>
-      <div ref={fieldRef} className="signal-field" aria-hidden="true" />
-      <div className="signal-orbit signal-orbit-one" aria-hidden="true" />
-      <div className="signal-orbit signal-orbit-two" aria-hidden="true" />
+    <section ref={sectionRef} id="index" className="portrait-hero" onPointerMove={moveField}>
+      <div className="portrait-hero-stage">
+        <div ref={fieldRef} className="portrait-hero-field" aria-hidden="true" />
 
-      <div data-hero-content className="signal-content">
-        <div className="signal-meta">
+        <div data-hero-meta className="portrait-hero-meta">
+          <span>AI/ML ENGINEER · FULL-STACK BUILDER</span>
           <span>{location}</span>
+          <span className="portrait-hero-available">
+            <i /> AVAILABLE FOR WORK
+          </span>
         </div>
 
-        <div className="signal-heading-wrap">
-          <p className="signal-kicker">
-            <span data-hero-reveal>Engineer × builder × curious human</span>
+        <div data-hero-word className="portrait-hero-word" aria-hidden="true">
+          VIGHNESH
+        </div>
+
+        <div data-hero-portrait className="portrait-hero-person">
+          <Image
+            src="/images/vighnesh-portrait.png"
+            alt="Vighnesh Devarukhkar wearing a black suit"
+            fill
+            priority
+            sizes="(max-width: 700px) 90vw, 54vw"
+          />
+        </div>
+
+        <div data-hero-copy className="portrait-hero-copy">
+          <p className="portrait-hero-script">
+            <span data-hero-reveal>Hello, I&apos;m</span>
           </p>
-          <h1 className="signal-heading" aria-label="I make machines feel useful">
+          <h1>
             <span>
-              <span data-hero-reveal>I make</span>
-            </span>
-            <span className="signal-heading-shift">
-              <span data-hero-reveal>machines feel</span>
+              <span data-hero-reveal>Vighnesh</span>
             </span>
             <span>
-              <span data-hero-reveal className="signal-accent">
-                useful.
-              </span>
+              <span data-hero-reveal>Devarukhkar.</span>
             </span>
           </h1>
-        </div>
-
-        <div className="signal-bottom">
-          <div className="signal-intro">
-            <p>{tagline}</p>
-            <div className="signal-actions">
-              <Magnetic strength={0.25}>
-                <a href="#work" className="signal-button signal-button-dark" data-cursor-hover>
-                  Explore selected work <b>↘</b>
-                </a>
-              </Magnetic>
-              <a href="#about" className="signal-text-link" data-cursor-hover>
-                My story ↗
+          <h2 data-hero-reveal>I build intelligent systems that work beyond the demo.</h2>
+          <p data-hero-reveal className="portrait-hero-intro">
+            {tagline}
+          </p>
+          <div data-hero-reveal className="portrait-hero-actions">
+            <Magnetic strength={0.2}>
+              <a href="#work" data-cursor-hover>
+                SELECTED WORK <b>↘</b>
               </a>
-            </div>
-          </div>
-
-          <div className="signal-console">
-            <div className="signal-console-top">
-              <span>LIVE SIGNAL</span>
-              <span>VD—26</span>
-            </div>
-            <p>
-              I build <strong aria-live="polite">{ROLES[role]}</strong>
-            </p>
-            <div className="signal-bars" aria-hidden="true">
-              {Array.from({ length: 18 }, (_, index) => (
-                <i key={index} style={{ height: `${22 + ((index * 17) % 62)}%` }} />
-              ))}
-            </div>
+            </Magnetic>
+            <a href="#about" data-cursor-hover>
+              ABOUT ME ↗
+            </a>
           </div>
         </div>
-      </div>
 
-      <div className="signal-proof signal-proof-one">
-        <small>MODEL RESULT</small>
-        <strong>+96%</strong>
-        <span>agent improvement</span>
-      </div>
-      <div className="signal-proof signal-proof-two">
-        <small>PRODUCTION</small>
-        <strong>80%</strong>
-        <span>classification accuracy</span>
-      </div>
-      <div className="signal-scroll">
-        SCROLL TO ENTER <span>↓</span>
+        <aside data-hero-stats className="portrait-hero-stats" aria-label="Selected outcomes">
+          {STATS.map((stat) => (
+            <div key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </aside>
+
+        <div className="portrait-hero-scroll">
+          SCROLL TO ACTIVATE <span>↓</span>
+        </div>
       </div>
     </section>
   );

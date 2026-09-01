@@ -6,7 +6,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Preloader } from "@/components/preloader";
 import { CustomCursor } from "@/components/cursor";
-import { ScrollSignal } from "@/components/scroll-signal";
 import "../styles.css";
 
 const personJsonLd = {
@@ -50,18 +49,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body
-        className="min-h-screen antialiased"
-        style={{
-          backgroundColor: "#F6F1E8",
-          color: "#262626",
-          fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif",
-        }}
-      >
+      <body className="min-h-screen antialiased">
         <SmoothScroll>
           <Preloader />
           <CustomCursor />
-          <ScrollSignal />
           <div className="grain-overlay" aria-hidden="true" />
           <a
             href="#main"

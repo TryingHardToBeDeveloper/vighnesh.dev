@@ -4,11 +4,17 @@ import { useEffect, useRef, type PointerEvent } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ProjectFeature({ project, index }: { project: (typeof projects)[number]; index: number }) {
+function ProjectFeature({
+  project,
+  index,
+}: {
+  project: (typeof featuredProjects)[number];
+  index: number;
+}) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -143,8 +149,36 @@ function ProjectFeature({ project, index }: { project: (typeof projects)[number]
 }
 
 export function WorkSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const media = gsap.matchMedia();
+    media.add("(min-width: 901px)", () => {
+      const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + 64);
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${distance() + window.innerWidth * 0.65}`,
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+    return () => media.revert();
+  }, []);
+
   return (
-    <section id="work" className="work-editorial">
+    <section ref={sectionRef} id="work" className="work-editorial work-horizontal">
       <header className="work-heading">
         <div>
           <span>02</span>
@@ -160,8 +194,8 @@ export function WorkSection() {
           just a polished final screen.
         </p>
       </header>
-      <div className="project-list">
-        {projects.map((project, index) => (
+      <div ref={trackRef} className="project-list project-list-horizontal">
+        {featuredProjects.slice(0, 3).map((project, index) => (
           <ProjectFeature key={project.slug} project={project} index={index} />
         ))}
       </div>
