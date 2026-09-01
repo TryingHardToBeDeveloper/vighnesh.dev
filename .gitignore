@@ -5,11 +5,6 @@ node_modules/
 .next/
 out/
 
-# local tooling and agent data
-.agent/
-.agents/
-.codex/
-
 # environment and logs
 .env*
 !.env.example
