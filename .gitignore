@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# Next.js output
+.next/
+out/
+
+# local tooling and agent data
+.agent/
+.agents/
+.codex/
+
+# environment and logs
+.env*
+!.env.example
+*.log
+
+# TypeScript and OS artifacts
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
