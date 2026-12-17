@@ -2782,7 +2782,7 @@
   position: absolute;
   z-index: 1;
   left: -0.035em;
-  top: 52%;
+  top: 48%;
   transform: translateY(-55%);
   color: #ff5b35;
   white-space: nowrap;
@@ -2799,8 +2799,8 @@
   z-index: 3;
   left: 50%;
   bottom: -2%;
-  width: min(58vw, 880px);
-  height: 88vh;
+  width: min(62vw, 940px);
+  height: 92vh;
   transform: translateX(-50%);
   will-change: transform;
   filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.32));
@@ -3192,11 +3192,11 @@
 @media (max-width: 900px) {
   .portrait-hero-word {
     font-size: 29vw;
-    top: 31%;
+    top: 29%;
   }
   .portrait-hero-person {
-    width: min(90vw, 650px);
-    height: 68vh;
+    width: min(95vw, 700px);
+    height: 72vh;
     left: 60%;
   }
   .portrait-hero-copy {
@@ -3230,15 +3230,15 @@
     display: none;
   }
   .portrait-hero-word {
-    top: 23%;
+    top: 21%;
     font-size: 30vw;
     opacity: 0.7;
   }
   .portrait-hero-person {
     left: 62%;
     bottom: 6%;
-    width: 105vw;
-    height: 66vh;
+    width: 110vw;
+    height: 69vh;
     opacity: 0.92;
   }
   .portrait-hero-copy {
